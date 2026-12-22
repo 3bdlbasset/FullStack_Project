@@ -7,6 +7,28 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Demo data
+
+Use the dedicated commands below to create or remove local demo data. They are
+separate from `DatabaseSeeder` and only manage users whose email ends in
+`@demo.qcm.test`. Generated accounts share the password `Demo1234`.
+
+```bash
+php artisan demo:populate
+php artisan demo:populate --teachers=8 --students=120 --quizzes-per-teacher=5 --weeks=10 --seed=2026
+php artisan demo:purge --dry-run
+php artisan demo:purge --force
+```
+
+Population is repeatable: rerunning the same seed adds missing generated data
+without duplicating existing users, quizzes, questions, attempts, or answers.
+The default population is 8 teachers, 120 students, 5 quizzes per teacher,
+and a 10-week history. Both commands refuse to run in production unless
+`--force` is supplied. Purge reports the records it will remove; without
+`--force`, it asks for confirmation. The dry run never writes to the database.
+Purge stops if non-demo students have attempts on demo quizzes or enrollments
+in demo classes, so their work can be reviewed first.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

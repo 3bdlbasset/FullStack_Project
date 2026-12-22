@@ -1,16 +1,12 @@
-# React + Vite
+# QCM Studio frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite frontend for the Laravel QCM API. The teacher workspace includes authentication, quiz and question management, publishing controls, and a role-protected student placeholder.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. In `BackEnd/.env`, set `FRONTEND_URL=http://localhost:5173` for API CORS.
+2. Start Laravel from `BackEnd` with `php artisan serve`.
+3. Copy `.env.example` to `.env` in this directory and keep `VITE_API_URL=http://127.0.0.1:8000/api` (or change it to the API origin).
+4. Run `npm install` and `npm run dev` from `FrontEnd`.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The API uses Sanctum bearer tokens. This client stores the token in browser `localStorage`; see the project notes for the associated XSS trade-off.

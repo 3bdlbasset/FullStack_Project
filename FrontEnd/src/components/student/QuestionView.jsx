@@ -1,0 +1,10 @@
+import AnswerOption from '../ui/AnswerOption'
+import Button from '../ui/Button'
+
+export default function QuestionView({ question, index, selected, onSelect, onClear, flag, onFlag, saveState, onRetry }) {
+  return <section className="rounded-2xl border border-border bg-card p-5 shadow-card sm:p-8"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-extrabold uppercase tracking-[.18em] text-primary-700">Question {index + 1}</p><h2 className="mt-3 text-xl font-extrabold leading-snug text-ink sm:text-2xl">{question.question_text}</h2><p className="mt-2 text-sm text-muted">{question.points} points</p></div><Button variant={flag ? 'secondary' : 'ghost'} size="sm" aria-pressed={flag} onClick={onFlag}>{flag ? '⚑ Flagged' : '⚐ Flag for review'}</Button></div>
+    <fieldset className="mt-6 space-y-3"><legend className="sr-only">Choose an answer</legend>{question.options.map((option, optionIndex) => <label key={option.id} className="block cursor-pointer"><input className="peer sr-only" type="radio" name={`question-${question.id}`} value={option.id} checked={String(selected) === String(option.id)} onChange={() => onSelect(option.id)} /><AnswerOption index={optionIndex} className="transition duration-150 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-primary-500 peer-checked:border-primary-500 peer-checked:bg-primary-50">{option.option_text}</AnswerOption></label>)}</fieldset>
+    {selected !== undefined && selected !== null && <Button variant="ghost" size="sm" className="mt-3" onClick={onClear}>Clear answer</Button>}
+    <div className="mt-5 flex flex-wrap items-center gap-2 text-xs" aria-live="polite">{saveState === 'saving' && <span className="text-muted">Saving answer…</span>}{saveState === 'saved' && <span className="font-semibold text-success-ink">✓ Saved</span>}{saveState === 'failed' && <><span className="font-semibold text-danger-ink">! Save failed</span><Button variant="ghost" size="sm" onClick={onRetry}>Retry</Button></>}</div>
+  </section>
+}
